@@ -1,0 +1,11 @@
+.task
+.wails
+bin
+frontend/dist
+frontend/node_modules
+wails_windows_*.syso
+*.exe
+.scenekit
+frontend/test-results
+frontend/playwright-report
+frontend/coverage

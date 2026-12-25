@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "door",
+  "name": "Locked Door",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "assets": [],
+  "variables": [
+    {
+      "id": "key",
+      "name": "hasKey",
+      "type": "boolean",
+      "initial": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hall",
+      "name": "Hall",
+      "variables": [],
+      "elements": [],
+      "exits": [
+        {
+          "id": "openPort",
+          "label": "Open"
+        },
+        {
+          "id": "lockedPort",
+          "label": "Locked"
+        }
+      ],
+      "graph": {
+        "nodes": [
+          {
+            "id": "begin",
+            "kind": "enter",
+            "x": 0,
+            "y": 200,
+            "data": {}
+          },
+          {
+            "id": "pick",
+            "kind": "choice",
+            "x": 300,
+            "y": 200,
+            "data": {
+              "prompt": "What will you do?",
+              "options": [
+                {
+                  "id": "take",
+                  "text": "Take the key"
+                },
+                {
+                  "id": "leave",
+                  "text": "Leave it"
+                }
+              ]
+            }
+          },
+          {
+            "id": "acquire",
+            "kind": "modify",
+            "x": 700,
+            "y": 0,
+            "data": {
+              "variableId": "key",
+              "operation": "set",
+              "value": true
+            }
+          },
+          {
+            "id": "check",
+            "kind": "branch",
+            "x": 1100,
+            "y": 200,
+            "data": {
+              "condition": {
+                "mode": "all",
+                "rules": [
+                  {
+                    "variableId": "key",
+                    "op": "==",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "unlock",
+            "kind": "exit",
+            "x": 1500,
+            "y": 0,
+            "data": {
+              "exitId": "openPort"
+            }
+          },
+          {
+            "id": "locked",
+            "kind": "exit",
+            "x": 1500,
+            "y": 400,
+            "data": {
+              "exitId": "lockedPort"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "begin_next",
+            "from": "begin",
+            "port": "next",
+            "to": "pick"
+          },
+          {
+            "id": "pick_take",
+            "from": "pick",
+            "port": "take",
+            "to": "acquire"
+          },
+          {
+            "id": "pick_leave",
+            "from": "pick",
+            "port": "leave",
+            "to": "check"
+          },
+          {
+            "id": "acquire_next",
+            "from": "acquire",
+            "port": "next",
+            "to": "check"
+          },
+          {
+            "id": "check_true",
+            "from": "check",
+            "port": "true",
+            "to": "unlock"
+          },
+          {
+            "id": "check_false",
+            "from": "check",
+            "port": "false",
+            "to": "locked"
+          }
+        ]
+      }
+    }
+  ],
+  "story": {
+    "startId": "hallVisit",
+    "nodes": [
+      {
+        "id": "hallVisit",
+        "kind": "visit",
+        "x": 0,
+        "y": 200,
+        "data": {
+          "sceneId": "hall"
+        }
+      },
+      {
+        "id": "free",
+        "kind": "ending",
+        "x": 450,
+        "y": 0,
+        "data": {
+          "title": "Freedom"
+        }
+      },
+      {
+        "id": "outside",
+        "kind": "ending",
+        "x": 450,
+        "y": 400,
+        "data": {
+          "title": "Outside"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "hallVisit_openPort",
+        "from": "hallVisit",
+        "port": "openPort",
+        "to": "free"
+      },
+      {
+        "id": "hallVisit_lockedPort",
+        "from": "hallVisit",
+        "port": "lockedPort",
+        "to": "outside"
+      }
+    ]
+  }
+}
